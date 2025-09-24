@@ -22,12 +22,13 @@ public class HideMeCommand implements CommandExecutor {
         Player p = (Player) commandSender;
         if(FindMe.hiddenPlayers.contains(p))
         {
-            FindMe.hiddenPlayers.remove(p);
+            FindMe.getPlugin(FindMe.class).saveConfigRemove(p);
             commandSender.sendMessage("§eYou are now findable.");
             return true;
         }
         else {
             FindMe.hiddenPlayers.add(p);
+            FindMe.getPlugin(FindMe.class).saveConfigAdd();
             commandSender.sendMessage("§eYou are now hidden.");
         }
         return true;

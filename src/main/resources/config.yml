@@ -8,3 +8,6 @@ hide: true
 
 # Toggles if /findentity should be enabled.
 entityfind: true
+
+# List of hidden players
+hidden-players: []
